@@ -310,4 +310,41 @@ describe('constellize-feature:verify supplies the name the report path is built 
       /Gate 1 consumes that verdict; it never runs a coverage command of its own/
     );
   });
+
+  // 2026-11-19: the acceptance-6 re-run passed on both clauses, and turned up a
+  // traceability defect behind them. The two features' reports landed at distinct
+  // per-feature paths, but only one of the two Gate Results blocks named its path:
+  // run 1 recorded `"constellize-craft:test-coverage, whose report is at
+  // llm/construction/quality/coverage-report-column-alignment.md"`, run 2 recorded
+  // `"constellize-craft:test-coverage"` -- which is exactly what the block template
+  // showed. Nothing in the prompt asked for the path, so a verdict could rest on a
+  // file it never identified. The assessor's `tier1.ts` does not parse `read`, so
+  // nothing downstream catches it: the prompt is the only place this can be required.
+  it('requires the report path to be recorded as gate 1 evidence', () => {
+    expect(verify).toMatch(
+      /record the path of the report it wrote in this gate's `read` field/
+    );
+    expect(verify).toMatch(
+      /where a gate's evidence is a file, that gate's entry gives the file's path/
+    );
+  });
+
+  it("shows a path in the block template's gate 1 read field, not a bare skill name", () => {
+    const readFields = verify.match(/^\s*"read": ".*$/gm) ?? [];
+    const gate1 = readFields.find(l => l.includes('constellize-craft:test-coverage'));
+    expect(gate1).toBeDefined();
+    expect(gate1).toMatch(/report/);
+    // The literal the live run copied verbatim into its block.
+    expect(gate1!.trim()).not.toBe('"read": "constellize-craft:test-coverage",');
+  });
+
+  it('forbids composing the path from the feature name instead of reading it', () => {
+    expect(verify).toMatch(/never compose it from the feature name/);
+  });
+
+  // The reason the requirement has to live in the prose: delete this clause and the
+  // next editor reads the whole paragraph as decoration a validator would enforce.
+  it('says that nothing downstream enforces the field', () => {
+    expect(verify).toMatch(/the assessor does not parse this field/);
+  });
 });
