@@ -8,6 +8,7 @@ let against: string;
 /** The generated set the real marketplace produces at the root, by top-level name. */
 const GENERATED = [
   'README.md',
+  'LICENSE',
   'docs/constellize-skills-infographic.html',
   '.github/workflows/drift.yml',
   '.claude-plugin/marketplace.json',
@@ -40,13 +41,13 @@ describe('UNOWNED root drift', () => {
     expect(findUnownedRootEntries(against, GENERATED)).toEqual([]);
   });
 
-  it('flags a hand-added root file (the LICENSE case this guard exists for)', () => {
-    put('LICENSE');
+  it('flags a hand-added root file (the case this guard exists for)', () => {
+    put('SECURITY.md');
 
     const problems = findUnownedRootEntries(against, GENERATED);
 
     expect(problems).toHaveLength(1);
-    expect(problems[0]).toMatch(/^UNOWNED {2}LICENSE /);
+    expect(problems[0]).toMatch(/^UNOWNED {2}SECURITY\.md /);
   });
 
   it('flags a hand-added root directory', () => {
@@ -60,13 +61,13 @@ describe('UNOWNED root drift', () => {
 
   it('flags several new root entries at once, sorted', () => {
     put('CONTRIBUTING.md');
-    put('LICENSE');
+    put('SECURITY.md');
 
     const problems = findUnownedRootEntries(against, GENERATED);
 
     expect(problems).toHaveLength(2);
     expect(problems[0]).toMatch(/^UNOWNED {2}CONTRIBUTING\.md /);
-    expect(problems[1]).toMatch(/^UNOWNED {2}LICENSE /);
+    expect(problems[1]).toMatch(/^UNOWNED {2}SECURITY\.md /);
   });
 
   it('does not flag hand-written prose added under docs/', () => {
