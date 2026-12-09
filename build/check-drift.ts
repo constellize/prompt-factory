@@ -93,6 +93,7 @@ export const GENERATED_OWNED = [
   '.github',
   'docs/constellize-skills-infographic.html',
   'README.md',
+  'LICENSE',
 ];
 
 /**
@@ -126,7 +127,7 @@ export const ROOT_ALLOWED = ['GENERATED_FROM', '.git', '.DS_Store'];
 
 /**
  * UNOWNED drift: a top-level entry in `against` that is neither generated nor allowed.
- * GENERATED_OWNED only watches paths someone already listed, so a new root file -- a LICENSE
+ * GENERATED_OWNED only watches paths someone already listed, so a new root file -- a SECURITY.md
  * or CONTRIBUTING.md -- would become a second source of truth with nothing flagging it. This
  * closes that gap by making the root deny-by-default. Pure over (against, generated).
  */

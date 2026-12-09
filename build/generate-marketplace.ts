@@ -21,6 +21,8 @@
  * README.md is copied byte-for-byte from content/literal/marketplace-root/. It carries
  * main's install command; the v1 branch keeps its own hand-written README.
  *
+ * LICENSE (MIT) is copied byte-for-byte from the same directory.
+ *
  * docs/constellize-skills-infographic.html is copied byte-for-byte from
  * content/literal/marketplace-docs/. It is also the source the reference-card builder
  * (scripts/build-reference-card.mjs) renders from.
